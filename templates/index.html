@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Lista de tareas - Flask App{% endblock %}
+{% block content %}
+<h1>Lista de tareas</h1>
+
+<form action="{{ url_for('agregar') }}" method="post" class="form-tarea">
+    <label for="tarea">Nueva tarea</label>
+    <input type="text" id="tarea" name="tarea" placeholder="Escribe una tarea..." required autofocus>
+    <button type="submit">Añadir</button>
+</form>
+
+<section class="lista-tareas">
+    {% if tareas %}
+    <ul>
+        {% for tarea in tareas %}
+        <li class="{{ 'hecha' if tarea.hecho else '' }}">
+            <span class="texto">{{ tarea.texto }}</span>
+            {% if not tarea.hecho %}
+            <a href="{{ url_for('completar', id=tarea.id) }}" class="completar">Completar</a>
+            {% else %}
+            <span class="badge">Hecha</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="sin-tareas">No hay tareas. Añade la primera arriba.</p>
+    {% endif %}
+</section>
+{% endblock %}

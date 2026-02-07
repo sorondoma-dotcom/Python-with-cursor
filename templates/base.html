@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask App{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 42rem; }
+        a { color: #0066cc; }
+        nav { margin-bottom: 1.5rem; }
+        .form-tarea { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; margin-bottom: 1.5rem; }
+        .form-tarea label { display: block; font-weight: 500; width: 100%; }
+        .form-tarea input { flex: 1; min-width: 12rem; padding: 0.5rem; font-size: 1rem; }
+        .form-tarea button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+        .lista-tareas ul { list-style: none; padding: 0; margin: 0; }
+        .lista-tareas li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; margin-bottom: 0.25rem; background: #f5f5f5; border-radius: 4px; }
+        .lista-tareas li.hecha { opacity: 0.7; }
+        .lista-tareas li.hecha .texto { text-decoration: line-through; color: #555; }
+        .lista-tareas .completar { font-size: 0.9rem; white-space: nowrap; }
+        .lista-tareas .badge { font-size: 0.8rem; color: #2e7d32; font-weight: 500; }
+        .sin-tareas { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Inicio</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
