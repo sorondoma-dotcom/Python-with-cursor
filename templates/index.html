@@ -1,30 +1,95 @@
 {% extends "base.html" %}
-{% block title %}Lista de tareas - Flask App{% endblock %}
+{% block title %}Tareas pendientes{% endblock %}
 {% block content %}
-<h1>Lista de tareas</h1>
+{% set total = tareas|length %}
+{% set hechas = tareas|selectattr('hecho')|list|length %}
+{% set pendientes = total - hechas %}
 
-<form action="{{ url_for('agregar') }}" method="post" class="form-tarea">
-    <label for="tarea">Nueva tarea</label>
-    <input type="text" id="tarea" name="tarea" placeholder="Escribe una tarea..." required autofocus>
-    <button type="submit">Añadir</button>
-</form>
+<section class="mb-10 rounded-3xl bg-card/80 p-8 shadow-2xl shadow-black/30 ring-1 ring-white/5">
+    <p class="text-sm uppercase tracking-[0.25em] text-slate-400">Panel</p>
+    <h1 class="mt-2 font-display text-4xl text-white">Tu tablero de tareas</h1>
+    <p class="mt-4 text-slate-300">Organiza pendientes, marca avances y mantén el ritmo con una interfaz cuidada.</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl bg-slate-900/40 p-4 ring-1 ring-white/5">
+            <p class="text-sm text-slate-400">Pendientes</p>
+            <p class="text-3xl font-semibold text-white">{{ pendientes }}</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/40 p-4 ring-1 ring-white/5">
+            <p class="text-sm text-slate-400">Completadas</p>
+            <p class="text-3xl font-semibold text-emerald-300">{{ hechas }}</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/40 p-4 ring-1 ring-white/5">
+            <p class="text-sm text-slate-400">Total</p>
+            <p class="text-3xl font-semibold text-amber-200">{{ total }}</p>
+        </div>
+    </div>
+</section>
 
-<section class="lista-tareas">
+<section class="mb-10 rounded-3xl bg-white/5 p-6 shadow-xl shadow-black/30 backdrop-blur">
+    <h2 class="font-display text-2xl text-white">Añadir tarea</h2>
+    <form action="{{ url_for('agregar') }}" method="post" class="mt-6 flex flex-col gap-4 sm:flex-row">
+        <label class="sr-only" for="tarea">Nueva tarea</label>
+        <div class="relative flex-1">
+            <input
+                type="text"
+                id="tarea"
+                name="tarea"
+                placeholder="Describe la tarea"
+                required
+                autofocus
+                class="w-full rounded-2xl border border-white/10 bg-slate-900/40 px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/40"
+            >
+            <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500">↵</span>
+        </div>
+        <button
+            type="submit"
+            class="rounded-2xl bg-gradient-to-r from-acento via-amber-500 to-pink-500 px-6 py-3 font-semibold text-slate-900 transition hover:scale-[1.02] hover:shadow-lg hover:shadow-amber-500/30"
+        >
+            Añadir
+        </button>
+    </form>
+</section>
+
+<section class="rounded-3xl bg-white/5 p-6 shadow-xl shadow-black/30 backdrop-blur">
+    <div class="flex items-center justify-between">
+        <h2 class="font-display text-2xl text-white">Lista</h2>
+        <span class="text-sm text-slate-400">Se actualiza en vivo</span>
+    </div>
     {% if tareas %}
-    <ul>
+    <ul class="mt-6 space-y-3">
         {% for tarea in tareas %}
-        <li class="{{ 'hecha' if tarea.hecho else '' }}">
-            <span class="texto">{{ tarea.texto }}</span>
-            {% if not tarea.hecho %}
-            <a href="{{ url_for('completar', id=tarea.id) }}" class="completar">Completar</a>
-            {% else %}
-            <span class="badge">Hecha</span>
-            {% endif %}
+        <li class="flex items-center gap-4 rounded-2xl border border-white/5 bg-slate-900/40 p-4 transition hover:border-acento/40">
+            <div class="flex-1">
+                <p class="text-lg text-white {{ 'line-through text-slate-500' if tarea['hecho'] else '' }}">{{ tarea['texto'] }}</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-slate-500">ID {{ tarea['id'] }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+                {% if tarea['hecho'] %}
+                <span class="rounded-xl bg-emerald-500/20 px-3 py-1 text-sm font-medium text-emerald-200">Hecha</span>
+                {% else %}
+                <a
+                    href="{{ url_for('completar', id=tarea['id']) }}"
+                    class="rounded-xl border border-emerald-300/60 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                >
+                    Marcar hecha
+                </a>
+                {% endif %}
+                <form action="{{ url_for('eliminar', id=tarea['id']) }}" method="post">
+                    <button
+                        type="submit"
+                        class="rounded-xl border border-red-400/60 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-500/20"
+                    >
+                        Eliminar
+                    </button>
+                </form>
+            </div>
         </li>
         {% endfor %}
     </ul>
     {% else %}
-    <p class="sin-tareas">No hay tareas. Añade la primera arriba.</p>
+    <div class="mt-6 rounded-2xl border border-dashed border-white/10 p-8 text-center text-slate-400">
+        No hay tareas registradas todavía. Añade la primera usando el formulario.
+    </div>
     {% endif %}
 </section>
 {% endblock %}

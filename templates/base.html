@@ -4,30 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Flask App{% endblock %}</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 42rem; }
-        a { color: #0066cc; }
-        nav { margin-bottom: 1.5rem; }
-        .form-tarea { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; margin-bottom: 1.5rem; }
-        .form-tarea label { display: block; font-weight: 500; width: 100%; }
-        .form-tarea input { flex: 1; min-width: 12rem; padding: 0.5rem; font-size: 1rem; }
-        .form-tarea button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
-        .lista-tareas ul { list-style: none; padding: 0; margin: 0; }
-        .lista-tareas li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; margin-bottom: 0.25rem; background: #f5f5f5; border-radius: 4px; }
-        .lista-tareas li.hecha { opacity: 0.7; }
-        .lista-tareas li.hecha .texto { text-decoration: line-through; color: #555; }
-        .lista-tareas .completar { font-size: 0.9rem; white-space: nowrap; }
-        .lista-tareas .badge { font-size: 0.8rem; color: #2e7d32; font-weight: 500; }
-        .sin-tareas { color: #666; font-style: italic; }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        body: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        fondo: '#07090f',
+                        card: '#101726',
+                        acento: '#d97706',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <nav>
-        <a href="{{ url_for('index') }}">Inicio</a>
-    </nav>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+<body class="min-h-screen bg-fondo text-slate-100">
+    <div class="relative isolate overflow-hidden pb-16">
+        <div class="absolute inset-0 -z-10 opacity-50">
+            <div class="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-emerald-500/20 via-transparent to-transparent blur-3xl"></div>
+            <div class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-indigo-500/20 via-transparent to-transparent blur-3xl"></div>
+        </div>
+        <nav class="flex items-center justify-between px-6 py-4 md:px-12">
+            <a href="{{ url_for('index') }}" class="text-lg font-display tracking-tight text-white">TaskFlow</a>
+        </nav>
+        <main class="mx-auto w-full max-w-4xl px-6 md:px-12">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </body>
 </html>
